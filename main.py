@@ -14,8 +14,10 @@ LIMIT = 160
 
 
 def main() -> None:
-    if "\n" in LINE or not LINE.strip():
-        raise ValueError("entry must be a single non-empty line")
+    if "\n" in LINE or LINE != LINE.strip() or not LINE:
+        raise ValueError("entry must be a single non-empty line, unpadded")
+    if LINE[0] in "\"'" and LINE[-1] == LINE[0]:
+        raise ValueError("entry must not be wrapped in quotes")
     if len(LINE) > LIMIT:
         raise ValueError(f"entry is {len(LINE)} chars, limit is {LIMIT}")
     out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
